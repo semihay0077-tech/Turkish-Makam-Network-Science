@@ -1,0 +1,83 @@
+# Primary analysis configuration.
+# Values were frozen after a pilot and before any full-corpus group comparison.  Post-freeze
+# corrections are described in docs/methodology.md.  Entries marked [documentation] record a
+# convention that is fixed in the code; changing them here has no effect.
+dataset:
+  name: SymbTr
+  version: "3.0"
+  doi: 10.5281/zenodo.15470412
+  archive: data/raw/txt_v3.zip
+  archive_md5: 4cfbe8de2bc9a1ee5f203bc283bdc988
+  archive_sha256: 95ec7e17bee3c74fd66f8cc783e69aada30be403993b755ac7fe27c6a5571e79
+  txt_dir: data/raw/txt_v3/txt_v3
+
+parsing:
+  grace_zero_duration_policy: skip_without_break     # [documentation]
+  malformed_row_policy: break_chain                  # [documentation]
+  rest_policy: break_chain                           # [documentation]
+  control_codes_policy: ignore_without_break         # 51 usul, 52 tempo, 14 grouping
+  phrase_boundaries: none_available                  # code 53 absent in v3.0 (no invention)
+
+inclusion:
+  min_valid_notes: 20
+  min_nodes: 2
+  min_edges: 1
+  exclude_exact_musical_duplicates: true             # keep alphabetically first file_id
+  exclude_form_labels: [seyir, ornek_oz]             # didactic examples; a sensitivity analysis includes them
+  require_makam_and_form_labels: true
+
+groups:
+  form_min_n: 30                                     # Experiment A eligibility
+  makam_top_k: 20
+  makam_min_n: 20
+  makam_tie_break: alphabetical
+  interaction_min_cell_n: 5
+
+network:
+  primary_variant: primary            # octave-resolved Koma53 nodes, self-loops removed, isolated nodes kept
+  sensitivity_variants: [selfloop, octave_folded]
+  entropy_convention: alln            # [documentation] mean over all nodes, H_i = 0 for out-degree <= 1
+  weighted_efficiency_lengths: raw_counts   # reference convention; inverse = sensitivity
+
+null_models:
+  n_randomizations: 100
+  primary: [A, B]
+  sensitivity: [A_MS]
+  base_seed: 20261205
+  weighted_reciprocity_rho_null: B    # null model that supplies r_NM
+  increased_budget_n: 1000            # [documentation] Monte Carlo stability check on a subset
+  increased_budget_subset_n: 200
+
+representations:
+  r3_region_rule: "floor(r*N/3)"
+  combined_block_scaling: "per-feature z-score then 1/sqrt(d_block)"   # [documentation]
+  combos: [R1, R2, R3, R1+R2, R1+R3, R2+R3, R1+R2+R3]
+
+benchmark:
+  cv_folds: 5
+  cv_repeats: 5
+  seed: 1234
+  primary_metric: macro_f1
+  inner_cv_folds: 3
+
+umap:
+  n_neighbors: 15
+  min_dist: 0.1
+  metric: euclidean
+  seeds: [0, 1, 2, 3, 4]
+  sensitivity_n_neighbors: [5, 15, 50]
+  sensitivity_min_dist: [0.0, 0.1, 0.5]
+
+graph2vec:
+  dimensions: 128
+  wl_iterations: 2
+  epochs: 10
+  min_count: 5
+  learning_rate: 0.025
+  seed: 42
+
+statistics:
+  alpha: 0.05
+  multiplicity: holm
+  bootstrap_n: 1000                   # [documentation] default of s04_experiments_AB.py --boot
+  permutation_n: 5000                 # [documentation] default of s04_experiments_AB.py --perm

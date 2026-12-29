@@ -1,0 +1,66 @@
+# --- SymbTr and derived files. The scripts keep them outside the repository;
+#     these rules are a second safeguard. ---
+/data/*
+!/data/README.md
+/results/
+/figures/
+/tables/
+/reports/
+/logs/
+/tests/golden/records/
+/tests/golden/golden_expected.json
+event_code_audit.csv
+golden_expected.json
+txt_v3*
+zenodo_record_*.json
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.mu2
+*.mid
+*.midi
+*.musicxml
+*.mxl
+*.csv
+*.tsv
+*.xlsx
+*.parquet
+*.feather
+*.npy
+*.npz
+*.pkl
+*.joblib
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+*.log
+
+# --- Credentials and local settings ---
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+*token*.json
+
+# --- Operating system and editors ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+~$*

@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata. If you use SymbTr, also cite its original publication. Licensing: the original source files are under the MIT License, except src/embeddings/graph2vec.py, which is under GPL-3.0-only. These are not alternative licences for the whole repository; see the Licence section of README.md."
+type: software
+title: "Network-Based Analysis of Melodic Complexity and Structural Diversity in Turkish Makam Music"
+authors:
+  - family-names: "Ay"
+    given-names: "Semih"
+    orcid: "https://orcid.org/0009-0001-7214-3655"
+    affiliation: "Institute for Data Science and Artificial Intelligence, Boğaziçi University"
+# The license field is omitted on purpose: CFF 1.2.0 reads several licences as alternatives (OR),
+# which would not describe this repository.
+abstract: "Research code that represents notated Turkish makam melodies as directed weighted pitch-transition networks and compares their structure across musical forms and makams."
+keywords:
+  - network science
+  - Turkish makam music
+  - computational musicology
+  - music information retrieval
+references:
+  - type: data
+    title: "Turkish maqam music symbolic data (SymbTr v3.0)"
+    authors:
+      - family-names: Karaosmanoğlu
+        given-names: Mustafa Kemal
+    doi: 10.5281/zenodo.15470412
+    year: 2016
+  - type: conference-paper
+    title: "A Turkish makam music symbolic database for music information retrieval: SymbTr"
+    authors:
+      - family-names: Karaosmanoğlu
+        given-names: M. Kemal
+    collection-title: "Proceedings of the 13th International Society for Music Information Retrieval Conference (ISMIR)"
+    start: 223
+    end: 228
+    year: 2012
+  - type: article
+    title: "Decoding the evolution of melodic and harmonic structure of Western music through the lens of network science"
+    authors:
+      - family-names: Di Marco
+        given-names: N.
+      - family-names: Loru
+        given-names: E.
+      - family-names: Galeazzi
+        given-names: A.
+      - family-names: Cinelli
+        given-names: M.
+      - family-names: Quattrociocchi
+        given-names: W.
+    journal: "Scientific Reports"
+    volume: 16
+    issue: 1
+    start: 11121
+    year: 2026
+    doi: 10.1038/s41598-026-42872-7
